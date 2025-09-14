@@ -1,19 +1,7 @@
-import type { Meta, StoryObj } from '@storybook/react';
 import DataTable from './DataTable';
-import { Column } from '../types';
-
-// Sample data type
-interface User {
-  id: number;
-  name: string;
-  email: string;
-  role: string;
-  status: 'active' | 'inactive';
-  lastLogin: string;
-}
 
 // Sample data
-const sampleData: User[] = [
+const sampleData = [
   {
     id: 1,
     name: 'John Doe',
@@ -57,7 +45,7 @@ const sampleData: User[] = [
 ];
 
 // Sample columns
-const columns: Column<User>[] = [
+const columns = [
   {
     key: 'name',
     title: 'Name',
@@ -81,17 +69,19 @@ const columns: Column<User>[] = [
     title: 'Status',
     dataIndex: 'status',
     sortable: true,
-    render: (value: string) => (
-      <span
-        className={`inline-flex px-2 py-1 text-xs font-semibold rounded-full ${
-          value === 'active'
-            ? 'bg-green-100 text-green-800'
-            : 'bg-red-100 text-red-800'
-        }`}
-      >
-        {value}
-      </span>
-    ),
+    render: function(value: string) {
+      return (
+        <span
+          className={`inline-flex px-2 py-1 text-xs font-semibold rounded-full ${
+            value === 'active'
+              ? 'bg-green-100 text-green-800'
+              : 'bg-red-100 text-red-800'
+          }`}
+        >
+          {value}
+        </span>
+      );
+    },
   },
   {
     key: 'lastLogin',
@@ -101,7 +91,7 @@ const columns: Column<User>[] = [
   },
 ];
 
-const meta: Meta<typeof DataTable> = {
+const meta = {
   title: 'Components/DataTable',
   component: DataTable,
   parameters: {
@@ -119,27 +109,26 @@ const meta: Meta<typeof DataTable> = {
 };
 
 export default meta;
-type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {
+export const Default = {
   args: {
     data: sampleData,
     columns: columns,
   },
 };
 
-export const WithSelection: Story = {
+export const WithSelection = {
   args: {
     data: sampleData,
     columns: columns,
     selectable: true,
-    onRowSelect: (selectedRows: User[]) => {
+    onRowSelect: function(selectedRows: any[]) {
       console.log('Selected rows:', selectedRows);
     },
   },
 };
 
-export const Loading: Story = {
+export const Loading = {
   args: {
     data: [],
     columns: columns,
@@ -147,7 +136,7 @@ export const Loading: Story = {
   },
 };
 
-export const Empty: Story = {
+export const Empty = {
   args: {
     data: [],
     columns: columns,
@@ -155,7 +144,7 @@ export const Empty: Story = {
   },
 };
 
-export const WithPagination: Story = {
+export const WithPagination = {
   args: {
     data: sampleData,
     columns: columns,
@@ -163,14 +152,14 @@ export const WithPagination: Story = {
       current: 1,
       pageSize: 3,
       total: sampleData.length,
-      onChange: (page: number, pageSize: number) => {
+      onChange: function(page: number, pageSize: number) {
         console.log('Page changed:', page, 'Page size:', pageSize);
       },
     },
   },
 };
 
-export const CustomRender: Story = {
+export const CustomRender = {
   args: {
     data: sampleData,
     columns: [
@@ -179,74 +168,82 @@ export const CustomRender: Story = {
         title: 'Name',
         dataIndex: 'name',
         sortable: true,
-        render: (value: string, record: User) => (
-          <div className="flex items-center">
-            <div className="h-8 w-8 rounded-full bg-primary-500 flex items-center justify-center text-white text-sm font-medium">
-              {value.charAt(0).toUpperCase()}
+        render: function(value: string, record: any) {
+          return (
+            <div className="flex items-center">
+              <div className="h-8 w-8 rounded-full bg-primary-500 flex items-center justify-center text-white text-sm font-medium">
+                {value.charAt(0).toUpperCase()}
+              </div>
+              <div className="ml-3">
+                <div className="text-sm font-medium text-gray-900">{value}</div>
+                <div className="text-sm text-gray-500">{record.email}</div>
+              </div>
             </div>
-            <div className="ml-3">
-              <div className="text-sm font-medium text-gray-900">{value}</div>
-              <div className="text-sm text-gray-500">{record.email}</div>
-            </div>
-          </div>
-        ),
+          );
+        },
       },
       {
         key: 'role',
         title: 'Role',
         dataIndex: 'role',
         sortable: true,
-        render: (value: string) => (
-          <span className="inline-flex px-2 py-1 text-xs font-medium bg-blue-100 text-blue-800 rounded-full">
-            {value}
-          </span>
-        ),
+        render: function(value: string) {
+          return (
+            <span className="inline-flex px-2 py-1 text-xs font-medium bg-blue-100 text-blue-800 rounded-full">
+              {value}
+            </span>
+          );
+        },
       },
       {
         key: 'status',
         title: 'Status',
         dataIndex: 'status',
         sortable: true,
-        render: (value: string) => (
-          <span
-            className={`inline-flex px-2 py-1 text-xs font-semibold rounded-full ${
-              value === 'active'
-                ? 'bg-green-100 text-green-800'
-                : 'bg-red-100 text-red-800'
-            }`}
-          >
-            {value}
-          </span>
-        ),
+        render: function(value: string) {
+          return (
+            <span
+              className={`inline-flex px-2 py-1 text-xs font-semibold rounded-full ${
+                value === 'active'
+                  ? 'bg-green-100 text-green-800'
+                  : 'bg-red-100 text-red-800'
+              }`}
+            >
+              {value}
+            </span>
+          );
+        },
       },
       {
         key: 'lastLogin',
         title: 'Last Login',
         dataIndex: 'lastLogin',
         sortable: true,
-        render: (value: string) => (
-          <span className="text-sm text-gray-500">
-            {new Date(value).toLocaleDateString()}
-          </span>
-        ),
+        render: function(value: string) {
+          return (
+            <span className="text-sm text-gray-500">
+              {new Date(value).toLocaleDateString()}
+            </span>
+          );
+        },
       },
     ],
   },
 };
 
-export const AllFeatures: Story = {
+export const AllFeatures = {
   args: {
     data: sampleData,
     columns: columns,
     selectable: true,
-    onRowSelect: (selectedRows: User[]) => {
+    onRowSelect: function(selectedRows: any[]) {
       console.log('Selected rows:', selectedRows);
     },
     pagination: {
       current: 1,
       pageSize: 3,
       total: sampleData.length,
-      onChange: (page: number, pageSize: number) => {
+      onChange: function(page: number, pageSize: number) {
         console.log('Page changed:', page, 'Page size:', pageSize);
       },
     },

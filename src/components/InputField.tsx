@@ -1,8 +1,29 @@
 import React, { useState, useRef } from 'react';
-import { InputFieldProps } from '../types';
 import { cn, getInputSizeClasses, getInputVariantClasses } from '../utils';
 
-const InputField: React.FC<InputFieldProps> = ({
+interface InputFieldProps {
+  value?: string;
+  onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void;
+  label?: string;
+  placeholder?: string;
+  helperText?: string;
+  errorMessage?: string;
+  disabled?: boolean;
+  invalid?: boolean;
+  variant?: 'filled' | 'outlined' | 'ghost';
+  size?: 'sm' | 'md' | 'lg';
+  showClearButton?: boolean;
+  showPasswordToggle?: boolean;
+  type?: 'text' | 'password' | 'email' | 'number';
+  className?: string;
+  id?: string;
+  name?: string;
+  required?: boolean;
+  autoComplete?: string;
+  defaultValue?: string;
+}
+
+const InputField = ({
   value,
   onChange,
   label,
@@ -22,12 +43,12 @@ const InputField: React.FC<InputFieldProps> = ({
   required = false,
   autoComplete,
   defaultValue,
-}) => {
+}: InputFieldProps) => {
   const [inputType, setInputType] = useState(type);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  const sizeClasses = getInputSizeClasses(size);
-  const variantClasses = getInputVariantClasses(variant, invalid, disabled);
+  const sizeClasses = getInputSizeClasses(size as any);
+  const variantClasses = getInputVariantClasses(variant as any, invalid, disabled);
   const isPassword = type === 'password' || showPasswordToggle;
   const showToggle = isPassword && !disabled;
   const showClear = showClearButton && value && !disabled;

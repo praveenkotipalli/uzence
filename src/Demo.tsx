@@ -124,7 +124,13 @@ const Demo: React.FC = () => {
                 label="Basic Input"
                 placeholder="Enter your text"
                 value={inputValue}
-                onChange={(e) => setInputValue(e.target.value)}
+                onChange={(e: any) => setInputValue(e.target.value)}
+                helperText=""
+                errorMessage=""
+                id="basic-input"
+                name="basic-input"
+                autoComplete=""
+                defaultValue=""
               />
 
               <InputField
@@ -133,6 +139,13 @@ const Demo: React.FC = () => {
                 type="email"
                 helperText="We'll never share your email"
                 variant="filled"
+                value=""
+                onChange={() => {}}
+                errorMessage=""
+                id="email-input"
+                name="email-input"
+                autoComplete=""
+                defaultValue=""
               />
 
               <InputField
@@ -142,6 +155,14 @@ const Demo: React.FC = () => {
                 showPasswordToggle={true}
                 showClearButton={true}
                 variant="outlined"
+                value=""
+                onChange={() => {}}
+                helperText=""
+                errorMessage=""
+                id="password-input"
+                name="password-input"
+                autoComplete=""
+                defaultValue=""
               />
 
               <InputField
@@ -150,6 +171,12 @@ const Demo: React.FC = () => {
                 defaultValue="invalid input"
                 invalid={true}
                 errorMessage="This field has an error"
+                value="invalid input"
+                onChange={() => {}}
+                helperText=""
+                id="error-input"
+                name="error-input"
+                autoComplete=""
               />
 
               <InputField
@@ -157,6 +184,13 @@ const Demo: React.FC = () => {
                 placeholder="This input is disabled"
                 disabled={true}
                 defaultValue="Disabled value"
+                value="Disabled value"
+                onChange={() => {}}
+                helperText=""
+                errorMessage=""
+                id="disabled-input"
+                name="disabled-input"
+                autoComplete=""
               />
             </div>
           </div>
@@ -180,7 +214,7 @@ const Demo: React.FC = () => {
                 current: 1,
                 pageSize: 3,
                 total: users.length,
-                onChange: (page, pageSize) => {
+                onChange: (page: any, pageSize: any) => {
                   console.log('Page changed:', page, 'Page size:', pageSize);
                 },
               }}

@@ -1,8 +1,17 @@
 import React, { useState, useMemo } from 'react';
-import { DataTableProps, SortConfig, TableRowProps } from '../types';
 import { cn, sortData, getRowKey } from '../utils';
 
-const TableRow = <T,>({
+interface TableRowProps {
+  record: any;
+  columns: any[];
+  index: number;
+  selected: boolean;
+  onSelect: (record: any, selected: boolean) => void;
+  selectable: boolean;
+  rowKey: any;
+}
+
+const TableRow = ({
   record,
   columns,
   index,
@@ -10,7 +19,7 @@ const TableRow = <T,>({
   onSelect,
   selectable,
   rowKey,
-}: TableRowProps<T>) => {
+}: TableRowProps) => {
   const handleSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
     onSelect(record, e.target.checked);
   };
@@ -31,7 +40,7 @@ const TableRow = <T,>({
           />
         </td>
       )}
-      {columns.map((column) => {
+      {columns.map((column: any) => {
         const value = record[column.dataIndex];
         const cellContent = column.render ? column.render(value, record, index) : String(value || '');
         
@@ -53,7 +62,19 @@ const TableRow = <T,>({
   );
 };
 
-const DataTable = <T extends Record<string, any>>({
+interface DataTableProps {
+  data: any[];
+  columns: any[];
+  loading?: boolean;
+  selectable?: boolean;
+  onRowSelect?: (selectedRows: any[]) => void;
+  className?: string;
+  rowKey?: string;
+  emptyText?: string;
+  pagination?: any;
+}
+
+const DataTable = ({
   data,
   columns,
   loading = false,
@@ -63,19 +84,19 @@ const DataTable = <T extends Record<string, any>>({
   rowKey = 'id',
   emptyText = 'No data available',
   pagination,
-}: DataTableProps<T>) => {
-  const [sortConfig, setSortConfig] = useState<SortConfig | null>(null);
-  const [selectedRows, setSelectedRows] = useState<Set<string | number>>(new Set());
+}: DataTableProps) => {
+  const [sortConfig, setSortConfig] = useState<any>(null);
+  const [selectedRows, setSelectedRows] = useState<Set<any>>(new Set());
 
   const sortedData = useMemo(() => {
     return sortData(data, sortConfig, columns);
   }, [data, sortConfig, columns]);
 
   const handleSort = (key: string) => {
-    const column = columns.find(col => col.key === key);
+    const column = columns.find((col: any) => col.key === key);
     if (!column?.sortable) return;
 
-    setSortConfig(prevConfig => {
+    setSortConfig((prevConfig: any) => {
       if (prevConfig?.key === key) {
         return prevConfig.direction === 'asc'
           ? { key, direction: 'desc' }
@@ -85,7 +106,7 @@ const DataTable = <T extends Record<string, any>>({
     });
   };
 
-  const handleRowSelect = (record: T, selected: boolean) => {
+  const handleRowSelect = (record: any, selected: boolean) => {
     const key = getRowKey(record, rowKey, 0);
     const newSelectedRows = new Set(selectedRows);
     
@@ -97,7 +118,7 @@ const DataTable = <T extends Record<string, any>>({
     
     setSelectedRows(newSelectedRows);
     
-    const selectedRecords = data.filter(record => 
+    const selectedRecords = data.filter((record: any) => 
       newSelectedRows.has(getRowKey(record, rowKey, 0))
     );
     
@@ -106,10 +127,10 @@ const DataTable = <T extends Record<string, any>>({
 
   const handleSelectAll = (e: React.ChangeEvent<HTMLInputElement>) => {
     const checked = e.target.checked;
-    const newSelectedRows = new Set<string | number>();
+    const newSelectedRows = new Set();
     
     if (checked) {
-      data.forEach(record => {
+      data.forEach((record: any) => {
         newSelectedRows.add(getRowKey(record, rowKey, 0));
       });
     }
@@ -181,7 +202,7 @@ const DataTable = <T extends Record<string, any>>({
                     />
                   </th>
                 )}
-                {columns.map((column) => (
+                {columns.map((column: any) => (
                   <th
                     key={column.key}
                     className={cn(
@@ -230,7 +251,7 @@ const DataTable = <T extends Record<string, any>>({
             </thead>
             <tbody className="bg-white divide-y divide-gray-200">
               {sortedData.map((record, index) => {
-                const key = getRowKey(record, rowKey, index);
+                const key = getRowKey(record, rowKey as any, index);
                 const isSelected = selectedRows.has(key);
                 
                 return (

@@ -4,6 +4,7 @@ const config = {
   addons: [
     '@storybook/addon-essentials',
     '@storybook/addon-interactions',
+    '@storybook/preset-create-react-app',
   ],
   framework: {
     name: '@storybook/react-webpack5',
@@ -11,6 +12,10 @@ const config = {
   },
   docs: {
     autodocs: 'tag',
+  },
+  typescript: {
+    check: false,
+    reactDocgen: false,
   },
 };
 export default config;

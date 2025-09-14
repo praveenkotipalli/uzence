@@ -1,7 +1,6 @@
-import type { Meta, StoryObj } from '@storybook/react';
 import InputField from './InputField';
 
-const meta: Meta<typeof InputField> = {
+const meta = {
   title: 'Components/InputField',
   component: InputField,
   parameters: {
@@ -25,15 +24,14 @@ const meta: Meta<typeof InputField> = {
 };
 
 export default meta;
-type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {
+export const Default = {
   args: {
     placeholder: 'Enter your text',
   },
 };
 
-export const WithLabel: Story = {
+export const WithLabel = {
   args: {
     label: 'Email Address',
     placeholder: 'Enter your email',
@@ -41,7 +39,7 @@ export const WithLabel: Story = {
   },
 };
 
-export const WithHelperText: Story = {
+export const WithHelperText = {
   args: {
     label: 'Password',
     placeholder: 'Enter your password',
@@ -50,7 +48,7 @@ export const WithHelperText: Story = {
   },
 };
 
-export const WithError: Story = {
+export const WithError = {
   args: {
     label: 'Email Address',
     placeholder: 'Enter your email',
@@ -60,7 +58,7 @@ export const WithError: Story = {
   },
 };
 
-export const Disabled: Story = {
+export const Disabled = {
   args: {
     label: 'Disabled Input',
     placeholder: 'This input is disabled',
@@ -69,7 +67,7 @@ export const Disabled: Story = {
   },
 };
 
-export const WithClearButton: Story = {
+export const WithClearButton = {
   args: {
     label: 'Search',
     placeholder: 'Search...',
@@ -78,7 +76,7 @@ export const WithClearButton: Story = {
   },
 };
 
-export const WithPasswordToggle: Story = {
+export const WithPasswordToggle = {
   args: {
     label: 'Password',
     placeholder: 'Enter your password',
@@ -87,7 +85,7 @@ export const WithPasswordToggle: Story = {
   },
 };
 
-export const FilledVariant: Story = {
+export const FilledVariant = {
   args: {
     label: 'Filled Input',
     placeholder: 'Enter your text',
@@ -95,7 +93,7 @@ export const FilledVariant: Story = {
   },
 };
 
-export const GhostVariant: Story = {
+export const GhostVariant = {
   args: {
     label: 'Ghost Input',
     placeholder: 'Enter your text',
@@ -103,7 +101,7 @@ export const GhostVariant: Story = {
   },
 };
 
-export const SmallSize: Story = {
+export const SmallSize = {
   args: {
     label: 'Small Input',
     placeholder: 'Enter your text',
@@ -111,7 +109,7 @@ export const SmallSize: Story = {
   },
 };
 
-export const LargeSize: Story = {
+export const LargeSize = {
   args: {
     label: 'Large Input',
     placeholder: 'Enter your text',
@@ -119,7 +117,7 @@ export const LargeSize: Story = {
   },
 };
 
-export const Required: Story = {
+export const Required = {
   args: {
     label: 'Required Field',
     placeholder: 'This field is required',
@@ -127,7 +125,7 @@ export const Required: Story = {
   },
 };
 
-export const AllFeatures: Story = {
+export const AllFeatures = {
   args: {
     label: 'Complete Input',
     placeholder: 'Enter your password',
